@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Positioning for Beginners</title>
+	<style>
+		/* Simple styles so examples are clear for beginners */
+		body{font-family: Arial, Helvetica, sans-serif; padding:18px; background:#f3f6f7}
+		h1{font-size:20px;margin-bottom:8px}
+		.note{color:#045b5a;margin-bottom:12px}
+
+		.example{background:#fff;border:2px solid #d6eaea;padding:12px;margin-bottom:18px}
+		.box{width:120px;height:80px;background:#7fcfc8;color:#003737;display:flex;align-items:center;justify-content:center}
+
+		/* static (default) - no rules needed */
+		.static .box{border:2px solid #cfeff0}
+
+		/* relative: moves visually but keeps space in the flow */
+		.relative .box{position:relative; left:20px; top:8px; background:#ffd1a9}
+
+		/* absolute: removed from normal flow, positioned relative to nearest positioned ancestor */
+		.abs-wrapper{position:relative; height:120px; border:1px dashed #b7dfe0}
+		.absolute .box{position:absolute; right:12px; top:12px; background:#ffb3c1}
+
+		/* fixed: stays in the same position in the viewport */
+		.fixed-example .fixed-box{position:fixed; bottom:12px; left:12px; width:140px; z-index:50; background:#ffeaa7}
+
+		/* sticky: behaves like relative until scroll passes, then it sticks */
+		.sticky-container{height:220px;border:1px dashed #d0eaea;padding:8px;overflow:auto}
+		.sticky .box{position:sticky; top:0; background:#cfe8ff}
+
+		small{display:block;margin-top:8px;color:#036168}
+	</style>
+</head>
+<body>
+	<h1>Positioning for Kids & Beginners</h1>
+	<p class="note">Five simple examples: static, relative, absolute, fixed, sticky. Inspect and play by changing the values in the style block.</p>
+
+	<div class="example static">
+		<strong>1) Static (default)</strong>
+		<div class="box">Static</div>
+		<small>Static elements follow the normal document flow. No position rules used.</small>
+	</div>
+
+	<div class="example relative">
+		<strong>2) Relative</strong>
+		<div class="box">Relative</div>
+		<small>Relative moves the box visually, but it still takes up its original space in the layout.</small>
+	</div>
+
+	<div class="example abs-wrapper">
+		<strong>3) Absolute</strong>
+		<div class="absolute">
+			<div class="box">Absolute</div>
+		</div>
+		<small>Absolute removes the element from normal flow and positions it inside the nearest ancestor that has a position set (here the dashed wrapper).</small>
+	</div>
+
+	<div class="example fixed-example">
+		<strong>4) Fixed</strong>
+		<div class="fixed-box box">Fixed</div>
+		<small>The fixed box stays in the same place in the browser window even when you scroll.</small>
+	</div>
+
+	<div class="example">
+		<strong>5) Sticky</strong>
+		<div class="sticky-container sticky">
+			<div class="box">Sticky</div>
+			<p>Scroll inside this small box (it has its own scroll). The <em>Sticky</em> box will stick to the top of its container when you scroll down.</p>
+			<p>Extra content to allow scrolling:</p>
+			<p>Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet.</p>
+			<p>Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet.</p>
+		</div>
+		<small>Sticky is great for headers inside a scrolling container or for small sticky sections on a page.</small>
+	</div>
+
+	<p>Try this: open the style block and change <code>left</code>, <code>top</code>, or the position values, then refresh.</p>
+</body>
+</html>
